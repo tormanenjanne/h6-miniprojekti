@@ -1,0 +1,8 @@
+- apt:
+  name: caddy
+  state: present
+
+- systemd:
+    name: caddy
+    state: started
+    enabled: true

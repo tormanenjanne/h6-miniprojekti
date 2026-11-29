@@ -1,0 +1,11 @@
+- get_url:
+    url: "https://repo.jellyfin.org/install-debuntu.sh"
+    dest: "/home/anatude"
+    checksum: "sha256:https://repo.jellyfin.org/install-debuntu.sh.sha256sum"
+    mode: "0755"
+
+- shell:
+    echo "y" | /home/anatude/install-debuntu.sh
+    become: true
+    args:
+      executable: /bin/bash
