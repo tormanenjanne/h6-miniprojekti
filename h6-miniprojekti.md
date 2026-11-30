@@ -100,7 +100,7 @@ Ajetaan playbook, sekä tämän jälkeen varmistetaan, että muutokset ovat tull
 
 <img width="725" height="240" alt="kuva" src="https://github.com/user-attachments/assets/56202a30-d2da-415a-9d37-8cdda8875780" />
 
-Luodaan seuraavaksi sudoless ryhmä, käyttäjä anatude sekä salasanaton sudo. Eli ensimmäiseksi hakemistorakenne `mkdir -p roles/users/tasks`, ja tämän jälkeen main.yml tiedosto `micro roles/users/tasks/main.yml`. Määritykset ovat tässä kuvan mukaiset.
+Luodaan seuraavaksi sudoless ryhmä, käyttäjä anatude sekä salasanaton sudo. Eli ensimmäiseksi hakemistorakenne `mkdir -p roles/users/tasks`, ja tämän jälkeen main.yml tiedosto `micro roles/users/tasks/main.yml`. Määritykset ovat tässä kuvan mukaiset. (ansible group s.a)
 
 <img width="696" height="400" alt="kuva" src="https://github.com/user-attachments/assets/a79d4b54-0944-4b47-84b2-4c71afca4eaf" />
 
@@ -132,6 +132,7 @@ Sekä lopuksi vielä idempotenttin varmistaminen, jotta mitään muutoksia ei en
 
 
 ## Lähteet
+- Ansible group s.a. ansible.builtin.group module – Add or remove groups. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/group_module.html. Luettu: 30.11.2026.
 - Ansible copy s.a. ansible.builtin.copy module – Copy files to remote locations. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/copy_module.html. Luettu: 30.11.2026.
 - ansible.builtiin.apt s.a. ansible.builtiin.apt. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/apt_module.html. Luettu: 28.11.2026.
 - ansible-builtin-file.ansible.builtin.file module – Manage files and file properties. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/file_module.html. Luettu: 27.11.2026.
