@@ -1,0 +1,20 @@
+- name: luodaan sudoless ryhmä
+  ansible.builtin.group:
+    name: sudoless
+    state: present
+
+- name: luodaan käyttäjä anatude
+  ansible.builtin.user:
+    name: anatude
+    groups: sudoless
+    state: present
+
+- name: salasanaton sudo
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/sudoless
+    content: "%sudoless ALL = (ALL) NOPASSWD: ALL\n"
+    owner: "root"
+    group: "root"
+    mode: "0644"
+    validate: /usr/sbin/visudo -csf %s    
+    
