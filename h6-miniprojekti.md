@@ -90,8 +90,49 @@ Lopuksi vielä varmistamme, että http- sekä https liikenne on sallittu, sekä 
 
 <img width="594" height="218" alt="kuva" src="https://github.com/user-attachments/assets/88755d37-4376-4ee3-b760-5ed8da930917" />
 
+## sudoless käyttäjä anatude sekä vielä ssh-portin lisääminen
+
+Ssh-liikkenne vielä lisättiin Eetun pyynnöstä, sekä luodaan myös käyttäjä **anatude**
+
+<img width="797" height="475" alt="kuva" src="https://github.com/user-attachments/assets/755b6613-6e6d-48ad-b9da-8d2121e850ac" />
+
+Ajetaan playbook, sekä tämän jälkeen varmistetaan, että muutokset ovat tulleet voimaan. Tähän käy komento `sudo ufw status verbose`. Huomaamme, että ssh-liikenne on myös sallittu.
+
+<img width="725" height="240" alt="kuva" src="https://github.com/user-attachments/assets/56202a30-d2da-415a-9d37-8cdda8875780" />
+
+Luodaan seuraavaksi sudoless ryhmä, käyttäjä anatude sekä salasanaton sudo. Eli ensimmäiseksi hakemistorakenne `mkdir -p roles/users/tasks`, ja tämän jälkeen main.yml tiedosto `micro roles/users/tasks/main.yml`. Määritykset ovat tässä kuvan mukaiset.
+
+<img width="696" height="400" alt="kuva" src="https://github.com/user-attachments/assets/a79d4b54-0944-4b47-84b2-4c71afca4eaf" />
+
+Lisäsin vielä kopiointi kohtaan komennon `validate`, näin oli suosituksena ansible copy dokumentissa. Validate komennossa suoritetaan vahvistuskomento, joka tallentaa tiedostot väliaikaiseen tiedostopolkuun ennen lopullista kopiointia lopulliseen määränpäähän eli /etc/sudoers.d/sudoless. (ansible copy s.a).
+-	-c : Tarkistetaan syntaksivirheet tarkistustilassa
+-	-s: Tarkistetaan tiukemmin koko syntaksitiedosto
+-	-f: määritettään vaihtoehtoinen sijainti tiedoston sijainnille, eli `%s` (ansible copy s.a; Sudo s.a)
+
+Lopuksi lisätään vielä users `site.yml` tiedostoon.
+
+<img width="764" height="134" alt="kuva" src="https://github.com/user-attachments/assets/b2ea340a-40be-407d-96f6-1460fae77d54" />
+
+Lopuksi playbook ajoa, jossa huomaamme muutokset.
+
+<img width="764" height="200" alt="kuva" src="https://github.com/user-attachments/assets/b6bca10e-8689-44c8-a7b7-d6ee08ffa074" />
+
+Sekä lopuksi vielä idempotenttin varmistaminen, jotta mitään muutoksia ei enää tule.
+
+<img width="783" height="236" alt="kuva" src="https://github.com/user-attachments/assets/360ab379-33df-4429-9dc1-bca3281c2b39" />
+
+
+
+
+
+
+
+
+
+
 
 ## Lähteet
+- Ansible copy s.a. ansible.builtin.copy module – Copy files to remote locations. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/copy_module.html. Luettu: 30.11.2026.
 - ansible.builtiin.apt s.a. ansible.builtiin.apt. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/apt_module.html. Luettu: 28.11.2026.
 - ansible-builtin-file.ansible.builtin.file module – Manage files and file properties. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/file_module.html. Luettu: 27.11.2026.
 - Community.general.uwf s.a. community.general.ufw module – Manage firewall with UFW. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/community/general/ufw_module.html. Luettu: 28.11.2026.
@@ -99,6 +140,7 @@ Lopuksi vielä varmistamme, että http- sekä https liikenne on sallittu, sekä 
 - Ubuntu wiki s.a. UFW. Luettavissa: https://wiki.ubuntu.com/UFW. Luettu: 28.11.2026.
 - Karvinen 2026. SSH public key - Login without password. Luettavissa: https://terokarvinen.com/ssh-public-key-login-without-password/. Luettu: 27.11.2026.
 - Linux filesystem hierarchy. 1.19. /srv. Luettavissa: https://tldp.org/LDP/Linux-Filesystem-Hierarchy/html/srv.html. Luettu: 27.11.2026
+- Sudo s.a. Visudo manual. Luettavissa: https://www.sudo.ws/docs/man/1.8.13/visudo.man/. Luettu: 30.11.2026.
   
   
 
