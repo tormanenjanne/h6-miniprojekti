@@ -2,10 +2,13 @@
     url: "https://repo.jellyfin.org/install-debuntu.sh"
     dest: "/home/anatude"
     checksum: "sha256:https://repo.jellyfin.org/install-debuntu.sh.sha256sum"
+    owner: anatude
+    group: anatude
     mode: "0755"
 
-- shell:
-    echo "y" | /home/anatude/install-debuntu.sh
-    become: true
-    args:
-      executable: /bin/bash
+- shell: /home/anatude/install-debuntu.sh
+  become: true
+  args:
+    executable: /bin/bash
+  environment:
+    SKIP_CONFIRM: 1   

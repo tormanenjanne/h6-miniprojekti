@@ -1,8 +1,16 @@
 - apt:
-  name: caddy
-  state: present
+    name: caddy
+    state: present
 
 - systemd:
     name: caddy
     state: started
     enabled: true
+
+- template:
+    src: Caddyfile.j2
+    dest: /etc/caddy/Caddyfile
+    owner: root
+    group: caddy
+    mode: "0644"
+  notify: Restart Caddy

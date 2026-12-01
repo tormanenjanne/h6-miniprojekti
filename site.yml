@@ -1,6 +1,10 @@
 - hosts: all
   become: true
   roles:
+    - jellyfin
+    - proxy
     - media
     - ufw
     - users
+  vars:
+    domain: jellyfin.test.com
