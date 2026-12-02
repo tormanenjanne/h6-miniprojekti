@@ -28,3 +28,5 @@ Jos haluat käyttää omassa koneessa muuta vastaamaan omia tietojasi:
 ```
 
 Ja noin sinulla on täysin toimiva media serveri
+
+Tarkemmat ohjeet löytyy ![Ohjeet](https://github.com/tormanenjanne/h6-miniprojekti/blob/main/h6-miniprojekti.md)
