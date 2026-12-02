@@ -1,10 +1,10 @@
 - hosts: all
   become: true
   roles:
+    - users
     - jellyfin
     - proxy
     - media
     - ufw
-    - users
   vars:
-    domain: jellyfin.test.com
+    domain: jellyfin.h6-miniprojekti.store

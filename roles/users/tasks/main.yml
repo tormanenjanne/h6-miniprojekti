@@ -9,10 +9,15 @@
     groups: sudoless
     state: present
 
-- name: ssh avain
+- name: ssh avain eetu
   ansible.builtin.authorized_key:
     user: "anatude"
     key: "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIMDOOMqVLBTQIRJ56Ek4PLCLrp9w8M5Sc6Qkom3+3QWhAAAABHNzaDo= wizard-yubikey"
+
+- name: ssh avain janne
+  ansible.builtin.authorized_key:
+    user: "anatude"
+    key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILDdtyj6j3M9Dqx9coPPX9tBs/YjovGt45zf/zFocY8w miniprojekti@miniprojekti-virtualbox"
 
 - name: salasanaton sudo
   ansible.builtin.copy:

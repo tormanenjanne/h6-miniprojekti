@@ -121,15 +121,94 @@ Sekä lopuksi vielä idempotenttin varmistaminen, jotta mitään muutoksia ei en
 
 <img width="783" height="236" alt="kuva" src="https://github.com/user-attachments/assets/360ab379-33df-4429-9dc1-bca3281c2b39" />
 
+## Reverse Proxyn asennus ja konfigurointi
 
 
+Luodaan uusi rooli **proxy** ja tehdään sinne seuraavat hakemistot ja tiedostot
+
+**tasks/main.yml:**
+```yml
+# Asennetaan Caddy
+- apt:
+    name: caddy
+    state: present
+
+# Käynnistetään Caddy
+- systemd:
+    name: caddy
+    state: started
+    enabled: true
+
+# Luodaan Caddyfile
+- template:
+    src: Caddyfile.j2
+    dest: /etc/caddy/Caddyfile
+    owner: root
+    group: caddy
+    mode: "0644"
+  notify: Restart Caddy
+```
+
+**handlers/main.yml:**
+``` yml
+# Uudelleen käynnistetään Caddy
+- name: Restart Caddy
+  systemd:
+    name: caddy
+    state: restarted
+```
+
+**templates/Caddyfile.j2:**
+
+```jinja2
+{# Muuttuja joka voidaan laittaa site.yml tiedostoon #}
+{{ domain }}
+
+{# ohjaa kaikki domain nimeen tuleva liikenne tähän osoitteeseen ja porttiin #}
+reverse_proxy 127.0.0.1:8096
+```
+
+**site.yml**
+
+```yml
+# site.yml tiedostotsta muutetaan {{ domain }} muuttujaa
+  vars:
+    domain: jellyfin.h6-miniprojekti.store
+```
 
 
+## Jellyfinin asennus
 
+Luodaan uusi rooli **jellyfin** ja sinne seuraavat hakemistot ja tiedostot
 
+**tasks/main.yml**
 
+```yml
+# Ladataan Jellyfinin asennus skripti
+- get_url:
+    # Skriptin osoite
+    url: "https://repo.jellyfin.org/install-debuntu.sh"
+    # Minne skripti ladataan
+    dest: "/home/anatude"
+    # Verrataan ladatun tiedoston hashia että se on varmasti oikein
+    checksum: "sha256:https://repo.jellyfin.org/install-debuntu.sh.sha256sum"
+    # Skriptin omistaja ja ryhmä
+    owner: anatude
+    group: anatude
+    # Skriptin luvat
+    mode: "0755"
 
-
+# Suoritetaan skripti
+- shell: /home/anatude/install-debuntu.sh
+  # Suoritetaan se sudona
+  become: true
+  # Suoritetaan skripti bashilla
+  args:
+    executable: /bin/bash
+  # Skriptissä pitää painaa entteriä jotta se menee loppuun ja tämä skippaa sen
+  environment:
+    SKIP_CONFIRM: 1
+```
 
 ## Lähteet
 - Ansible group s.a. ansible.builtin.group module – Add or remove groups. Luettavissa: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/group_module.html. Luettu: 30.11.2026.
