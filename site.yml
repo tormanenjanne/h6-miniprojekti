@@ -2,9 +2,9 @@
   become: true
   roles:
     - users
-    - jellyfin
     - proxy
     - media
+    - jellyfin
     - ufw
   vars:
     domain: jellyfin.h6-miniprojekti.store
