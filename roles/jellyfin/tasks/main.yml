@@ -6,6 +6,15 @@
     group: anatude
     mode: "0755"
 
+- name: Varmista /tmp tarpeeksi iso
+  become: true
+  mount:
+    path: /tmp
+    src: tmpfs
+    fstype: tmpfs
+    opts: defaults,size=2G
+    state: mounted   
+
 - shell: /home/anatude/install-debuntu.sh
   become: true
   args:

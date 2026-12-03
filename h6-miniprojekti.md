@@ -198,6 +198,16 @@ Luodaan uusi rooli **jellyfin** ja sinne seuraavat hakemistot ja tiedostot
     # Skriptin luvat
     mode: "0755"
 
+# Jellyfin ei asennu jos /tmp on liianpieni joten tämä varmistaa että se on 2G
+- name: Varmista /tmp tarpeeksi iso
+  become: true
+  mount:
+    path: /tmp
+    src: tmpfs
+    fstype: tmpfs
+    opts: defaults,size=2G
+    state: mounted
+
 # Suoritetaan skripti
 - shell: /home/anatude/install-debuntu.sh
   # Suoritetaan se sudona
